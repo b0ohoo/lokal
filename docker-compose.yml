@@ -1,0 +1,28 @@
+services:
+  lokal:
+    build: .
+    container_name: lokal-stremio-addon
+    restart: unless-stopped
+    environment:
+      PORT: "7555"
+      HOST: "0.0.0.0"
+      MOVIES_DIR: /media/movies
+      SERIES_DIR: /media/series
+      # Obavezno javni HTTPS URL ako Stremio nije na istoj mreži kao addon
+      ADDON_PUBLIC_URL: https://addon.lolo.casa
+      SCAN_INTERVAL_MS: "300000"
+      # TMDB_API_KEY: ""
+    volumes:
+      # Zamijeni lijeve putanje stvarnim folderima na Debian hostu
+      - /stvarna/putanja/do/filmova:/media/movies:ro
+      - /stvarna/putanja/do/serija:/media/series:ro
+    # Ako ideš kroz Cloudflare tunel u istoj Docker mreži, ports nije potreban.
+    # Tunel tada vodi na http://lokal:7555
+    ports:
+      - "7555:7555"
+    # networks:
+    #   - tunnel_network
+
+# networks:
+#   tunnel_network:
+#     external: true
